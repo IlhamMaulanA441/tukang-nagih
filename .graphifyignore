@@ -1,0 +1,8 @@
+vendor/
+node_modules/
+storage/
+public/build/
+public/storage/
+bootstrap/cache/
+database/*.sqlite
+graphify-out/

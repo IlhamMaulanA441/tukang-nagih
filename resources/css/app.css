@@ -1,0 +1,393 @@
+@import "@fontsource/gaegu/400.css";
+@import "@fontsource/gaegu/700.css";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "tailwindcss";
+@import "./self-claim.css";
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ------------------------------------------------------------------
+   Token "Buku Utang" (PROJECT_SPEC Section 5.3)
+   ------------------------------------------------------------------ */
+@theme {
+    --font-tulis: 'Gaegu', 'Comic Sans MS', cursive;
+    --font-baca: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+
+    --color-kertas: #EEF3F8;
+    --color-garis: #A9C4E8;
+    --color-margin: #C42B33;
+    --color-bolpoin: #1A2DB5;
+    --color-stabilo: #FFE94A;
+    --color-cap: #17805A;
+}
+
+@layer base {
+    html {
+        background: var(--color-kertas);
+    }
+
+    body {
+        background: var(--color-kertas);
+        color: var(--color-bolpoin);
+        font-family: var(--font-baca);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+        font-family: var(--font-tulis);
+        font-weight: 700;
+        line-height: 1.05;
+    }
+
+    h1 { font-size: clamp(2.3rem, 9vw, 3.4rem); }
+    h2 { font-size: clamp(1.7rem, 6vw, 2.2rem); }
+
+    ::selection {
+        background: var(--color-stabilo);
+        color: var(--color-bolpoin);
+    }
+}
+
+@layer components {
+
+    /* ---------- Halaman = selembar buku tulis, margin merah di kiri ---------- */
+    .halaman {
+        --ink: var(--color-bolpoin);
+        position: relative;
+        max-width: 46rem;
+        min-height: 100vh;
+        margin-inline: 0.9rem 0;
+        padding: 1.25rem 1.1rem 5rem 1.25rem;
+        border-left: 4px double var(--color-margin);
+        color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+        .halaman {
+            margin-inline: auto;
+            padding-inline: 2rem 1.5rem;
+        }
+    }
+
+    .tulis { font-family: var(--font-tulis); }
+    .catatan { font-size: 0.95rem; opacity: 0.85; }
+
+    /* ---------- Kepala & menu ---------- */
+    .kepala {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid var(--color-garis);
+    }
+
+    .judul-buku {
+        display: inline-block;
+        font-family: var(--font-tulis);
+        font-weight: 700;
+        font-size: 2rem;
+        line-height: 1;
+        text-decoration: none;
+        transform: rotate(-1.5deg);
+    }
+
+    .menu-tulis {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 1.25rem;
+        font-family: var(--font-tulis);
+        font-size: 1.35rem;
+    }
+
+    .menu-tulis a,
+    .link-tulis {
+        text-decoration: underline wavy;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 4px;
+        cursor: pointer;
+    }
+
+    .menu-tulis a.aktif { background: linear-gradient(transparent 55%, var(--color-stabilo) 55%); }
+
+    .link-tulis {
+        font-family: var(--font-tulis);
+        font-size: 1.25rem;
+        color: inherit;
+    }
+
+    .link-tulis.bahaya { color: var(--color-margin); }
+
+    /* ---------- Baris buku bergaris ---------- */
+    .baris {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        padding: 0.6rem 0;
+        border-bottom: 2px solid var(--color-garis);
+    }
+
+    .baris .nominal {
+        font-family: var(--font-tulis);
+        font-size: 1.6rem;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .aksi {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.4rem 1rem;
+        flex-basis: 100%;
+        padding-top: 0.25rem;
+    }
+
+    /* ---------- Penanda stabilo & nominal besar ---------- */
+    .stabilo {
+        background: linear-gradient(transparent 50%, var(--color-stabilo) 50%);
+        padding-inline: 0.2em;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+
+    .nominal-besar {
+        position: relative;
+        display: inline-block;
+        font-family: var(--font-tulis);
+        font-weight: 700;
+        font-size: clamp(3rem, 17vw, 5rem);
+        line-height: 1;
+        transform: rotate(-2deg);
+        margin: 0.4rem 0.3rem;
+    }
+
+    /* ---------- Isian: cuma garis bawah ---------- */
+    .isian {
+        display: block;
+        width: 100%;
+        padding: 0.1rem 0.15rem;
+        font-family: var(--font-tulis);
+        font-size: 1.5rem;
+        line-height: 1.3;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        border-bottom: 2px solid currentColor;
+        border-radius: 0;
+    }
+
+    .isian::placeholder { color: var(--color-garis); opacity: 1; }
+
+    .isian:focus-visible {
+        outline: 2px solid var(--color-bolpoin);
+        outline-offset: 3px;
+        background: color-mix(in srgb, var(--color-stabilo) 45%, transparent);
+    }
+
+    textarea.isian { resize: vertical; min-height: 4.5rem; }
+    select.isian { padding-right: 1.5rem; }
+
+    .label-tulis {
+        display: block;
+        font-size: 0.95rem;
+        margin-bottom: 0.1rem;
+    }
+
+    .coretan {
+        margin-top: 0.3rem;
+        font-family: var(--font-tulis);
+        font-size: 1.3rem;
+        line-height: 1.2;
+        color: var(--color-margin);
+    }
+
+    /* ---------- Tombol: kotak digambar tangan ---------- */
+    .tombol {
+        position: relative;
+        isolation: isolate;
+        display: inline-block;
+        padding: 0.3rem 1.1rem;
+        font-family: var(--font-tulis);
+        font-size: 1.45rem;
+        line-height: 1.2;
+        color: inherit;
+        text-align: center;
+        text-decoration: none;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .tombol::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border: 2.5px solid currentColor;
+        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        filter: url(#goyang);
+    }
+
+    .tombol-utama::before { background: var(--color-stabilo); }
+    .tombol-bahaya { color: var(--color-margin); }
+    .tombol:active { transform: translate(1px, 1px); }
+    .tombol:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .tombol:focus-visible,
+    .link-tulis:focus-visible,
+    a:focus-visible,
+    .lingkar:focus-visible {
+        outline: 3px solid var(--color-bolpoin);
+        outline-offset: 3px;
+    }
+
+    /* ---------- Centang = lingkaran diisi bolpoin ---------- */
+    .lingkar {
+        appearance: none;
+        flex: none;
+        width: 1.55rem;
+        height: 1.55rem;
+        margin: 0;
+        border: 2.5px solid currentColor;
+        border-radius: 50%;
+        cursor: pointer;
+        filter: url(#goyang);
+    }
+
+    .lingkar:checked {
+        background: radial-gradient(circle, currentColor 52%, transparent 56%);
+    }
+
+    .pilih {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin: 0.2rem 1rem 0.2rem 0;
+        font-family: var(--font-tulis);
+        font-size: 1.35rem;
+        cursor: pointer;
+    }
+
+    /* ---------- Lembar (daftar patungan) ---------- */
+    .tumpukan { display: grid; gap: 1.75rem; list-style: none; padding: 0; margin: 0; }
+
+    .lembar {
+        position: relative;
+        display: block;
+        padding: 0.9rem 1.1rem 1rem;
+        text-decoration: none;
+        background: var(--color-kertas);
+        border: 2.5px solid currentColor;
+        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        box-shadow: 0.4rem 0.4rem 0 -2px var(--color-kertas), 0.4rem 0.4rem 0 0 currentColor;
+        transform: rotate(var(--miring, 0deg));
+    }
+
+    .tumpukan > li:nth-child(3n + 1) .lembar { --miring: -0.6deg; }
+    .tumpukan > li:nth-child(3n + 2) .lembar { --miring: 0.5deg; }
+    .tumpukan > li:nth-child(3n) .lembar { --miring: -0.2deg; }
+
+    /* ---------- Nota QR ---------- */
+    .nota {
+        display: grid;
+        gap: 1rem;
+        padding: 1rem;
+        border: 2px dashed currentColor;
+        transform: rotate(0.8deg);
+    }
+
+    .nota .qr { width: min(15rem, 70%); background: #fff; padding: 0.4rem; }
+    .nota .qr svg { display: block; width: 100%; height: auto; }
+
+    /* ---------- Cap ---------- */
+    .cap {
+        display: inline-block;
+        padding: 0.05em 0.5em;
+        font-family: var(--font-baca);
+        font-weight: 700;
+        font-size: 1.6rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1.3;
+        color: var(--color-bolpoin);
+        border: 4px solid currentColor;
+        border-radius: 6px;
+        transform: rotate(-8deg);
+        filter: url(#cap-tinta);
+    }
+
+    .cap-lunas { color: var(--color-cap); }
+    .cap-telat { color: var(--color-margin); }
+    .cap-kecil { font-size: 1.05rem; border-width: 3px; }
+
+    .cap-baru {
+        animation: cap-mendarat 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    }
+
+    @keyframes cap-mendarat {
+        from { transform: scale(2.4) rotate(-20deg); opacity: 0; }
+        60%  { transform: scale(0.94) rotate(-8deg); opacity: 1; }
+        to   { transform: scale(1) rotate(-8deg); opacity: 1; }
+    }
+
+    /* ---------- Watak tagihan (mood) ---------- */
+    .sapaan { transform-origin: left center; }
+
+    .sapaan-masuk {
+        animation: tinta-masuk 0.9s ease-out both;
+    }
+
+    @keyframes tinta-masuk {
+        from { clip-path: inset(0 100% 0 0); }
+        to   { clip-path: inset(0 0 0 0); }
+    }
+
+    .panah, .bintang, .lingkaran-tegas { display: none; }
+
+    .mood-ramah .bintang { display: inline-block; }
+
+    .mood-nyindir { --ink: var(--color-bolpoin); }
+    .mood-nyindir .sapaan { transform: rotate(-1.5deg); }
+    .mood-nyindir .panah,
+    .mood-tegas .panah { display: inline-block; }
+
+    .mood-tegas { --ink: var(--color-margin); }
+    .mood-tegas .sapaan { transform: rotate(-2.5deg); }
+    .mood-tegas .baris .nominal,
+    .mood-tegas .tulis { font-weight: 700; }
+    .mood-tegas .lingkaran-tegas { display: block; }
+
+    .lingkaran-tegas {
+        position: absolute;
+        pointer-events: none;
+        inset: -0.15em -0.3em;
+        border: 3px solid var(--color-margin);
+        border-radius: 50%;
+        transform: rotate(-4deg);
+        filter: url(#goyang);
+    }
+
+    .lingkaran-tegas.kedua {
+        inset: -0.3em -0.45em;
+        transform: rotate(3deg);
+    }
+
+    .mood-lunas { --ink: var(--color-cap); }
+
+    /* ---------- Gerak: hormati preferensi pengguna ---------- */
+    @media (prefers-reduced-motion: reduce) {
+        .cap-baru,
+        .sapaan-masuk {
+            animation: none;
+        }
+    }
+}
